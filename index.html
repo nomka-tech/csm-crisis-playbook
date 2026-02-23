@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Success Crisis Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a222d;
+      --surface-alt: #232d3b;
+      --text: #e6edf3;
+      --text-muted: #8b9cad;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #2d3a4a;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero .purpose {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .hero .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem;
+      display: block;
+      object-fit: contain;
+    }
+    .logo-inline {
+      width: 36px;
+      height: 36px;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+    .logo-footer {
+      width: 48px;
+      height: 48px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+
+    /* Section headings */
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 0.75rem;
+      color: var(--text-muted);
+    }
+    main a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    main a:hover {
+      text-decoration: underline;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .card h4 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Principles - 4 columns on desktop */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .principle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .principle .icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 0.75rem;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .principle strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+    .principle span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Flow diagram */
+    .flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+    }
+    .flow-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      min-width: min-content;
+    }
+    .flow-step {
+      flex: 1 1 160px;
+      min-width: 140px;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 0.5rem;
+      color: var(--border);
+    }
+    .flow-arrow svg {
+      width: 28px;
+      height: 28px;
+    }
+    @media (max-width: 600px) {
+      .flow-arrow { display: none; }
+    }
+    .flow-step .circle {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .flow-step strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .flow-step span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Templates */
+    .template {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .template strong {
+      font-style: normal;
+      color: var(--text);
+    }
+
+    .note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--warning);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .note strong {
+      color: var(--text);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 0.5rem 0 1rem;
+      padding-left: 1.5rem;
+      color: var(--text-muted);
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Severity table */
+    .severity-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .severity-table th,
+    .severity-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .severity-table th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .severity-table tr:last-child td {
+      border-bottom: none;
+    }
+    .severity-table td {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-high {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+    .badge-low {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    /* Checklist */
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .checklist h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    .checklist-item .box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Quick nav */
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    nav.toc p {
+      margin: 0 0 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style: none;
+    }
+    nav.toc li {
+      margin-bottom: 0.4rem;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+
+    /* Crisis flowchart */
+    .flowchart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+    }
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .f-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: center;
+      min-width: 200px;
+    }
+    .f-arrow {
+      color: var(--accent);
+      font-size: 1.25rem;
+      padding: 0.25rem 0;
+    }
+    .f-arrow svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      margin: 0 auto;
+    }
+    .flowchart-main .f-node { border-left: 3px solid var(--accent); }
+    .flowchart-decision {
+      margin: 0.5rem 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0;
+    }
+    .flowchart-decision .f-diamond-wrap {
+      grid-column: 2;
+      display: flex;
+      justify-content: center;
+    }
+    .f-diamond {
+      width: 180px;
+      height: 180px;
+      background: var(--surface-alt);
+      border: 2px solid var(--warning);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .f-diamond span {
+      transform: rotate(-45deg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .flowchart-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .flowchart-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .flowchart-branch .f-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .flowchart-no .f-node { border-left: 3px solid var(--danger); }
+    .flowchart-yes .f-node { border-left: 3px solid var(--success); }
+    .f-return {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+    .f-end {
+      border-color: var(--success) !important;
+      background: rgba(34, 197, 94, 0.1) !important;
+    }
+    @media (max-width: 560px) {
+      .flowchart-branches { grid-template-columns: 1fr; }
+      .flowchart-decision { grid-template-columns: 1fr; }
+      .flowchart-decision .f-diamond-wrap { grid-column: 1; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; color: #111; }
+      .hero { border-bottom-color: #ccc; }
+      .hero .purpose { color: #444; }
+      .card, .principle, .flow, .checklist, .template, .note, nav.toc {
+        background: #f5f5f5 !important;
+        border-color: #ccc !important;
+      }
+      .card h4, .principle strong, h2, h3 { color: #111 !important; }
+      .principle span, .card p, p, li, .template, .checklist-item { color: #333 !important; }
+      .badge-high { color: #b91c1c; background: #fecaca; }
+      .badge-low { color: #15803d; background: #bbf7d0; }
+      nav.toc { margin-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <img src="assets/logo.png" alt="" class="logo" width="80" height="80" />
+      <h1>Customer Success Crisis Playbook</h1>
+      <p class="purpose">This playbook defines the CSM role, responsibilities, and communication standards during crisis incidents. Use it alongside the company Crisis Management Playbook for clear, actionable guidance when communicating with customers under pressure.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc" aria-label="Contents">
+      <p><img src="assets/logo.png" alt="" class="logo-inline" width="36" height="36" /> Contents</p>
+      <ul>
+        <li><a href="#ownership">1. Crisis Ownership &amp; Escalation</a></li>
+        <li><a href="#role">2. CSM Role During a Crisis</a></li>
+        <li><a href="#principles">3. Crisis Communication Principles</a></li>
+        <li><a href="#flow">4. CSM Communication Flow</a></li>
+        <li><a href="#severity">5. Severity-Based Guidelines</a></li>
+        <li><a href="#alignment">6. Internal Alignment Rules</a></li>
+        <li><a href="#escalation">7. Escalation Guidelines</a></li>
+        <li><a href="#post-crisis">8. Post-Crisis Responsibilities</a></li>
+        <li><a href="#flowchart">9. Crisis Communication Flowchart</a></li>
+      </ul>
+    </nav>
+
+    <section id="ownership">
+      <h2><span class="num">1</span> Crisis Ownership &amp; Escalation</h2>
+      <p>The Account Manager (CSM) owns crisis communication for their accounts and is responsible for managing the situation E2E — from initial acknowledgment through resolution and follow-up — in line with this playbook.</p>
+      <p>Escalate to the Regional Manager when:</p>
+      <ul>
+        <li>The customer requests senior or executive involvement</li>
+        <li>The impact or risk exceeds what the CSM can manage alone</li>
+        <li>Regional-level decisions or alignment are required</li>
+      </ul>
+      <p>When in doubt, escalate early to ensure proper support and risk mitigation.</p>
+      <div class="note">
+        <strong>Note:</strong> Each market must use its agreed-upon platform to manage and document crisis communication, ensuring visibility and alignment.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="role">
+      <h2><span class="num">2</span> CSM Role During a Crisis</h2>
+      <h3>Primary Mission</h3>
+      <p>During a crisis, the CSM is responsible for:</p>
+      <ul>
+        <li>Acting as the <strong>single trusted point of contact</strong> for the customer</li>
+        <li>Delivering <strong>clear, timely, and consistent communication</strong></li>
+        <li>Translating internal incident updates into <strong>customer-relevant business impact</strong></li>
+        <li>Maintaining customer confidence and protecting the long-term relationship</li>
+      </ul>
+      <h3>CSM Is Accountable For</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Customer-facing communication</h4>
+          <p>Email, calls, messaging</p>
+        </div>
+        <div class="card">
+          <h4>Update expectations</h4>
+          <p>Setting and meeting update cadence</p>
+        </div>
+        <div class="card">
+          <h4>Sentiment & escalation</h4>
+          <p>Managing customer sentiment and escalation signals</p>
+        </div>
+        <div class="card">
+          <h4>Feedback loop</h4>
+          <p>Feeding customer impact and feedback back into the incident team</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="principles">
+      <h2><span class="num">3</span> Crisis Communication Principles (Mandatory)</h2>
+      <p>All crisis communication must follow these principles:</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="icon">⚡</div>
+          <strong>Speed</strong>
+          <span>Acknowledge quickly, even if information is limited</span>
+        </div>
+        <div class="principle">
+          <div class="icon">◐</div>
+          <strong>Transparency</strong>
+          <span>Clearly state what is known, unknown, and next update timing</span>
+        </div>
+        <div class="principle">
+          <div class="icon">♥</div>
+          <strong>Empathy</strong>
+          <span>Acknowledge the customer's operational and business impact</span>
+        </div>
+        <div class="principle">
+          <div class="icon">◆</div>
+          <strong>Confidence</strong>
+          <span>Calm, controlled, and factual tone at all times</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="flow">
+      <h2><span class="num">4</span> CSM Communication Flow</h2>
+      <p>For the full process and decision points, see <a href="#flowchart">Section 9 – Crisis Communication Flowchart</a>.</p>
+      <div class="flow">
+        <div class="flow-inner">
+          <div class="flow-step">
+            <div class="circle">1</div>
+            <strong>Initial Acknowledgement</strong>
+            <span>ASAP</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="circle">2</div>
+            <strong>Ongoing Updates</strong>
+            <span>By cadence</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="circle">3</div>
+            <strong>Resolution</strong>
+            <span>Close the loop</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.1 Initial Acknowledgement (ASAP)</h3>
+      <p><strong>Objective:</strong> Confirm awareness and establish ownership.</p>
+      <p>Required elements:</p>
+      <ul>
+        <li>Confirmation that the issue is known</li>
+        <li>Acknowledgement of impact</li>
+        <li>Instructions to stores</li>
+        <li>Clear expectation for next update</li>
+      </ul>
+      <p><strong>Template:</strong></p>
+      <div class="template">
+        “We're aware of an issue currently affecting [area/system]. I understand the impact this has on your operations. The relevant teams are actively investigating; in the meantime instruct stores to [xxx]. I'll share another update by [time].”
+      </div>
+
+      <h3>3.2 Ongoing Updates</h3>
+      <p><strong>Objective:</strong> Maintain trust and predictability.</p>
+      <p>Set and agree update cadence with the customer based on severity (see <a href="#severity">Section 5</a>). Then maintain that cadence.</p>
+      <p>Guidelines:</p>
+      <ul>
+        <li>Translate technical progress into customer impact</li>
+        <li>Always include next update timing</li>
+      </ul>
+      <p><strong>Template:</strong></p>
+      <div class="template">
+        “The issue is still being actively worked on. At this stage, [what is happening / mitigation if any]. There is no change to share yet, but the team is progressing. Next update by [time].”
+      </div>
+
+      <h3>3.3 Resolution Communication</h3>
+      <p><strong>Objective:</strong> Confirm stability and close the loop.</p>
+      <p>Required elements:</p>
+      <ul>
+        <li>Clear confirmation of resolution</li>
+        <li>Timestamp (when relevant)</li>
+        <li>Request for customer confirmation</li>
+      </ul>
+      <p><strong>Template:</strong></p>
+      <div class="template">
+        “The issue has been resolved as of [time]. Can you please confirm that everything is operating as expected on your side?”
+      </div>
+      <p><strong>If the customer does not confirm resolution:</strong> Re-engage the incident team and resume the update loop (ongoing updates above) until resolution is confirmed.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="severity">
+      <h2><span class="num">5</span> Severity-Based Communication Guidelines</h2>
+      <table class="severity-table">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Approach</th>
+            <th>Update frequency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-high">Urgent / High</span></td>
+            <td>Proactive outreach is mandatory</td>
+            <td>Every 15–30 minutes</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-low">Medium / Low</span></td>
+            <td>Reactive communication unless otherwise requested</td>
+            <td>Aligned with business hours</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="alignment">
+      <h2><span class="num">6</span> Internal Alignment Rules</h2>
+      <ul>
+        <li>CSMs must align with the <strong>incident owner / emergency group updates</strong> at all times.</li>
+        <li>If information is unclear or conflicting, pause and confirm internally before responding.</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="escalation">
+      <h2><span class="num">7</span> Escalation Guidelines</h2>
+      <p>Immediately escalate internally if:</p>
+      <ul>
+        <li>Issue impacts revenue-critical hours or peak operations</li>
+        <li>Customer requests executive involvement</li>
+        <li>Conversation becomes emotionally escalated or unproductive</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="post-crisis">
+      <h2><span class="num">8</span> Post-Crisis Responsibilities</h2>
+      <p>After resolution, the CSM must:</p>
+      <ul>
+        <li>Provide RCA to the customer</li>
+        <li>Reinforce corrective and preventive actions</li>
+        <li>Schedule a follow-up conversation with the customer if needed</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="flowchart">
+      <h2><span class="num">9</span> Crisis Communication Flowchart</h2>
+      <p>E2E flow from crisis identification through resolution and post-crisis actions. For message templates at each stage, see <a href="#flow">Section 4 – CSM Communication Flow</a>.</p>
+      <div class="flowchart-wrap">
+        <div class="flowchart">
+          <div class="flowchart-main">
+            <div class="f-node">1. Crisis Identified</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">2. Initial Acknowledgment (ASAP)</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">3. Share Impact &amp; Instructions</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">4. Set update cadence based on severity</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">5. Constant communication to customer</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">6. Resolution Confirmed (From Incident Team)</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <div class="f-node">7. Share Resolution Update</div>
+            <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+          </div>
+          <div class="flowchart-decision">
+            <div class="f-diamond-wrap">
+              <div class="f-diamond"><span>Customer Confirms?</span></div>
+            </div>
+          </div>
+          <div class="flowchart-branches">
+            <div class="flowchart-branch flowchart-no">
+              <div class="f-label">No</div>
+              <div class="f-node">8. Re-engage incident team</div>
+              <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+              <div class="f-node">9. Return to update loop</div>
+              <div class="f-return">↩ back to step 5</div>
+            </div>
+            <div class="flowchart-branch flowchart-yes">
+              <div class="f-label">Yes</div>
+              <div class="f-node">10. Proceed to Post-Crisis Actions</div>
+              <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+              <div class="f-node">11. Share Preventive Measures</div>
+              <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+              <div class="f-node">12. Share RCA</div>
+              <div class="f-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+              <div class="f-node f-end">13. End</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-wrap:wrap; padding:2rem; color:var(--text-muted); font-size:0.875rem; border-top:1px solid var(--border);">
+    <img src="assets/logo.png" alt="" class="logo-footer" width="48" height="48" />
+    <span>Customer Success Crisis Playbook · Use alongside company Crisis Management Playbook</span>
+  </footer>
+</body>
+</html>

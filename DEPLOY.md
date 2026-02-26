@@ -30,8 +30,16 @@ The playbook is static (HTML + CSS + one image). Use any of the options below.
    ```
    Replace `YOUR_USERNAME` with your GitHub username.
 
-3. On GitHub: **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main** → Folder: **/ (root)** → Save.
-4. After a minute or two, the site will be at:  
+3. **Turn on GitHub Pages** (this tells GitHub to publish your folder as a website):
+   - Open your repository on GitHub.
+   - Click **Settings** (top menu of the repo, next to Insights).
+   - In the left sidebar, under **“Code and automation”**, click **Pages**.
+   - Under **“Build and deployment”**:
+     - **Source:** choose **“Deploy from a branch”** (not “GitHub Actions”).
+     - **Branch:** choose **“main”** from the dropdown.
+     - **Folder:** choose **“/ (root)”** — that means “use the root of the repo as the site.”
+   - Click **Save**.
+4. After a minute or two, GitHub will build the site. Refresh the Pages settings page; you’ll see a message like “Your site is live at …”. The URL will be:  
    **`https://YOUR_USERNAME.github.io/csm-crisis-playbook/`**
 
 **To update later:** Edit files, then `git add .`, `git commit -m "Update"`, `git push`. The site updates automatically.

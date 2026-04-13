@@ -25,10 +25,10 @@ The playbook is static (HTML + CSS + one image). Use any of the options below.
    git add .
    git commit -m "Initial playbook"
    git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/csm-crisis-playbook.git
+   git remote add origin https://github.com/nomka-tech/csm-crisis-playbook.git
    git push -u origin main
    ```
-   Replace `YOUR_USERNAME` with your GitHub username.
+   (This repo uses GitHub user **nomka-tech**; change the URL if your fork uses a different account.)
 
 3. **Turn on GitHub Pages** (this tells GitHub to publish your folder as a website):
    - Open your repository on GitHub.
@@ -40,7 +40,7 @@ The playbook is static (HTML + CSS + one image). Use any of the options below.
      - **Folder:** choose **“/ (root)”** — that means “use the root of the repo as the site.”
    - Click **Save**.
 4. After a minute or two, GitHub will build the site. Refresh the Pages settings page; you’ll see a message like “Your site is live at …”. The URL will be:  
-   **`https://YOUR_USERNAME.github.io/csm-crisis-playbook/`**
+   **`https://nomka-tech.github.io/csm-crisis-playbook/`**
 
 **To update later:** Edit files, then `git add .`, `git commit -m "Update"`, `git push`. The site updates automatically.
 
